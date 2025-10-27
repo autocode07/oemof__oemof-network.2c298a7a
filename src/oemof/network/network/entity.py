@@ -67,7 +67,7 @@ class Entity:
                             ).format(type(self), optional)
                         )
                     )
-                setattr(self, "_" + optional, kwargs[optional])
+                setattr(self, optional + "_", kwargs[optional])
             else:
                 if args:
                     setattr(self, "_" + optional, args.pop())
