@@ -20,7 +20,7 @@ from .entity import Entity
 EdgeLabel = namedtuple("EdgeLabel", ["input", "output"])
 
 
-class Edge(Entity):
+class Edge():
     """
     :class:`Bus`es/:class:`Component`s are always connected by an
     :class:`Edge`.
