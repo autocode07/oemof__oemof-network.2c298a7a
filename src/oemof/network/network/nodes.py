@@ -85,7 +85,9 @@ class Component(Node):
 
 
 class Sink(Component):
+
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         super().__init__(*args, **kwargs)
 
 
