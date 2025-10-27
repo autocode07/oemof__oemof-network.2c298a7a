@@ -55,7 +55,6 @@ class Entity:
     def __init__(self, *args, **kwargs):
         args = list(args)
         self._inputs = Inputs(self)
-        self._outputs = Outputs(self)
         for optional in ["label"]:
             if optional in kwargs:
                 if args:
