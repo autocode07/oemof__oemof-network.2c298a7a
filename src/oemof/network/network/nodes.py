@@ -36,8 +36,6 @@ class Node(Entity):
 
         self._in_edges = set()
 
-        msg = "{} {!r} of {!r} not an instance of Node but of {}."
-
         for i in kwargs.get("inputs", {}):
             if not isinstance(i, Node):
                 raise ValueError(msg.format("Input", i, self, type(i)))
@@ -45,9 +43,8 @@ class Node(Entity):
             try:
                 flow = kwargs["inputs"].get(i)
             except AttributeError:
-                flow = None
+                pass
             edge = Edge.from_object(flow)
-            edge.input = i
             edge.output = self
         for o in kwargs.get("outputs", {}):
             if not isinstance(o, Node):
