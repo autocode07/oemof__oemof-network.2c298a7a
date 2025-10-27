@@ -42,10 +42,6 @@ class Node(Entity):
             if not isinstance(i, Node):
                 raise ValueError(msg.format("Input", i, self, type(i)))
             self._in_edges.add(i)
-            try:
-                flow = kwargs["inputs"].get(i)
-            except AttributeError:
-                flow = None
             edge = Edge.from_object(flow)
             edge.input = i
             edge.output = self
