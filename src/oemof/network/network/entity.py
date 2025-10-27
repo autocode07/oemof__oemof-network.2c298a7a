@@ -59,6 +59,9 @@ class Entity:
         for optional in ["label"]:
             if optional in kwargs:
                 if args:
+                    setattr(self, "_" + optional, args.pop())
+            else:
+                if args:
                     raise (
                         TypeError(
                             (
@@ -68,9 +71,6 @@ class Entity:
                         )
                     )
                 setattr(self, "_" + optional, kwargs[optional])
-            else:
-                if args:
-                    setattr(self, "_" + optional, args.pop())
 
     def __eq__(self, other):
         return id(self) == id(other)
