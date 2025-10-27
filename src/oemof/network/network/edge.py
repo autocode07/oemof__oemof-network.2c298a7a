@@ -112,5 +112,3 @@ class Edge(Entity):
     def output(self, o):
         old_output = self.output
         self.label = Edge.Label(self.label.input, o)
-        if old_output is None and o is not None and self.input is not None:
-            o.inputs[self.input] = self
